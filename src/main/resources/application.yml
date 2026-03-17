@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: ApiGateway
+
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    gateway:
+      routes:
+        - id: admin
+          uri: http://localhost:8081
+          predicates:
+            - Path=/admin/**
+
+        - id: product-service
+          uri: lb://PRODUCT
+          predicates:
+            - Path=/product/**
+
+server:
+  port: 8083
+
+security:
+  jwt:
+    secret-key: 3cfa76ef14937c1c0ea519f8fc057a80fcd04a7420f8e8bcd0a7567c272e007b
+    expiration-time: 3600000
+
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: "*"
+#  endpoint:
+#    gateway:
+#      enabled: true
+
+#logging:
+#  level:
+#    org.springframework.cloud.gateway: DEBUG
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka
+
+
+
